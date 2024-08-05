@@ -5,4 +5,4 @@
 ## Back-end
 
 # Build
-[Dockerfile](Dockerfile)
+[Dockerfile](https://github.com/siuyin/aigogo/blob/main/Dockerfile)
