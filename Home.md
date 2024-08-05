@@ -72,6 +72,51 @@ func main() {
 
 ```
 
+[main template](https://github.com/siuyin/aigogo/blob/db1c85ef9c8d3e881d69f8ec48a50c74582d40ca/cmd/aigogo/internal/public/main.html#L1C1-L16C8)
+```
+<!DOCTYPE html>
+<html lang="en">
+
+
+<head>
+    {{template "header.html"}}
+</head>
+
+
+<body>
+    {{if eq .Body "main"}} {{template "mainbody.html" .JS}}
+    {{else if eq .Body "personallog"}} {{template "personallogbody.html" .JS}}
+    {{else if eq .Body "memories"}} {{template "memoriesbody.html" .JS}}
+    {{end}}
+    {{template "footer.html"}}
+</body>
+
+
+</html>
+```
+
+[mainbody.html fragment](https://github.com/siuyin/aigogo/blob/db1c85ef9c8d3e881d69f8ec48a50c74582d40ca/cmd/aigogo/internal/public/mainbody.html#L1C1-L19C44)
+```
+<h1>AiGoGo</h1>
+<p>Hello, your fun friend AiGoGo here.
+    <span id="geoCoords"></span>.
+    <span id="currentTime"></span>.
+    How can I help?
+</p>
+<div>
+    <button id="personalLog" class="green">Personal Log</button>
+    <button id="activities">Activities</button>
+</div>
+<div id="activitiesScreen">
+    <p>Suggestions:
+        <select name="suggestions" id="selected-suggestion">
+            <option value="" disabled selected hidden>Click here for suggested activities</option>
+            <!-- <option value="personal-log">Personal Log</option> -->
+            <optgroup label="infotainment">
+                <option
+                    value="Please suggest a tongue twister or limmerick picked at random for me to practice my articulation skills.">
+                    Tongue Twists</option>"
+```
 
 # Build
 Build command:
