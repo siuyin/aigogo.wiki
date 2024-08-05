@@ -1,4 +1,5 @@
 # Software Overview
+**Important: The links in this wiki lead to a snapshot of the software.** To view the latest version, select the main branch after following the link.
 
 ## Global variables and init
 
