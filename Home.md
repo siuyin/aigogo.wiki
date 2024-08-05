@@ -1,6 +1,50 @@
 # Overview
 
-## Front-end
+## Global variables and init
+
+[globs](https://github.com/siuyin/aigogo/blob/db1c85ef9c8d3e881d69f8ec48a50c74582d40ca/cmd/aigogo/main.go#L33C1-L44C2)
+```
+var (
+	cl *client.Info // LLM client
+
+
+	emCl       *client.Info // embedding client
+	em         *genai.EmbeddingModel
+	collection *chromem.Collection
+	db         *chromem.DB
+
+
+	mapsClient *maps.Client
+
+
+	tmpl *template.Template
+)
+```
+
+[init](https://github.com/siuyin/aigogo/blob/db1c85ef9c8d3e881d69f8ec48a50c74582d40ca/cmd/aigogo/main.go#L59C1-L76C2)
+```
+func init() {
+	if os.Getenv("API_KEY") == "" || os.Getenv("MAPS_API_KEY") == "" { // we are in testing mode
+		return
+	}
+	cl = client.New()
+	cl.Model.SafetySettings = []*genai.SafetySetting{
+		{Category: genai.HarmCategoryDangerousContent, Threshold: genai.HarmBlockOnlyHigh},
+		// {Category: genai.HarmCategoryMedical,Threshold: genai.HarmBlockMediumAndAbove},
+	}
+	temp := float32(0.0)
+	cl.Model.GenerationConfig.Temperature = &temp
+	em = initEmbeddingClient()
+	collection = initDB()
+	mapsClient = initMapsClient()
+	initAigogoDataPath()
+
+
+	log.Println("application initialised")
+}
+```
+
+## main
 
 [func main()](https://github.com/siuyin/aigogo/blob/db1c85ef9c8d3e881d69f8ec48a50c74582d40ca/cmd/aigogo/main.go#L78C1-L96C1)
 ```
@@ -27,7 +71,7 @@ func main() {
 
 
 ```
-## Back-end
+
 
 # Build
 Build command:
@@ -47,7 +91,18 @@ build:
     push: true
 ```
 
-[Dockerfile](https://github.com/siuyin/aigogo/blob/main/Dockerfile)
+[Dockerfile](https://github.com/siuyin/aigogo/blob/db1c85ef9c8d3e881d69f8ec48a50c74582d40ca/Dockerfile#L1C1-L9C17)
+FROM golang:1.22.1 AS build
+WORKDIR /src
+COPY . /src/
+RUN  cd cmd/aigogo; CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -v -o /bin/app main.go
+
+
+FROM gcr.io/distroless/static-debian12:nonroot
+COPY --from=build /bin/app /bin/app
+EXPOSE 8080
+CMD ["/bin/app"]
+```
 
 # Deploy
 Cloud Run:
