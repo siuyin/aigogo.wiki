@@ -92,6 +92,7 @@ build:
 ```
 
 [Dockerfile](https://github.com/siuyin/aigogo/blob/db1c85ef9c8d3e881d69f8ec48a50c74582d40ca/Dockerfile#L1C1-L9C17)
+```
 FROM golang:1.22.1 AS build
 WORKDIR /src
 COPY . /src/
